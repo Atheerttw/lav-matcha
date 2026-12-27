@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Changa+One&display=swap');
+:root {
+    --main-color: #344331;
+    --accent-color: #bd9fc9;
+}
+*{
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+}
+ul{
+    list-style: none;
+}
+a{
+    text-decoration: none;
+}
+body{
+    height: 100vh;
+    background: url(images/background.jpg)center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+body::after{
+    content: '';
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    background-color: var(--accent-color);
+    clip-path: circle(40% at right 90%);
+    
+}
+.container{
+    width: 80%;
+    margin: 0 auto;
+    height: 80%;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+nav{
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ width: 80%;
+ margin: auto;
+ padding: 50px 0px;
+}
+.logo{
+    font-family: "Changa One", sans-serif;
+    letter-spacing: 3px;
+    color: var(--main-color);
+    font-size: 40px;
+    text-transform: uppercase;
+    font-weight: 900;
+}
+.logo span{
+    font-family: "Changa One", sans-serif;
+    letter-spacing: 1px;
+    color: var(--accent-color);
+    font-size: 70px;
+    text-transform: uppercase;
+    font-weight: 900;
+}
+nav ul{
+    display: flex;
+    padding-top: 5px;
+    gap: 50px;
+}
+nav ul a{
+    color: var(--main-color);
+    font-size: 18px;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: .3s;
+    border-bottom: 2px transparent solid;
+}
+nav ul a:hover{
+    color: var(--accent-color);
+    border-bottom: 2px var(--accent-color) solid;
+}
+.content {
+    display: flex;
+    align-items: center;
+    width: 80%;
+    height: calc(100% - 100px);
+    margin: auto;
+    position: relative;
+}
+.content .text{
+    width:65%;
+    transform: translateY(-70px);
+}
+.content .text h1{
+   font-size: 60px;
+  font-family: "Changa One", sans-serif;
+  letter-spacing: 4px;
+   margin-bottom: 30px;
+   font-weight: 600;
+   color: var(--main-color);
+}
+.content .text p{
+    color: var(--main-color);
+    width: 60%;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+.content .image {
+    position: absolute;
+    right: -160px;
+    top: 55%;
+    transform: translateY(-60%);
+    z-index: 2;
+}
+
+.content .image img {
+    width: 100%;
+height: auto;
+    max-width: 450px;
+    transform: rotate(-18deg);
+}
+@media(max-width:1200px){
+    .content .image {
+    position: absolute;
+    right: -100px;
+    top: 55%;
+    transform: translateY(-60%);
+    z-index: 2;
+}
+   .content .image img {
+    max-width: 350px;
+    transform: rotate(-13deg);
+}
+}
+.btn{
+    display: inline-block;
+    color: white;
+    background-color: var(--accent-color);
+    padding:  15px 25px;
+    border-radius: 50vw;
+    font-weight: 700;
+    border: transparent solid 2px;
+    transition: .3s;
+}
+.btn:hover{
+    background: transparent;
+    color: var(--accent-color);
+    border: var(--accent-color) solid 2px;
+}
+@media (max-width: 950px) {
+
+    body {
+        height: auto;
+        min-height: 100vh;
+        padding: 20px 0;
+    }
+
+    body::after {
+        display: none;
+    }
+
+    .container {
+        width: 90%;
+        height: auto;
+        min-height: 90vh;
+    }
+
+    nav {
+        width: 90%;
+        padding: 30px 0;
+    }
+
+    .logo {
+        font-size: clamp(22px, 4vw, 35px);
+    }
+
+    .logo span {
+        font-size: inherit;
+    }
+
+    nav ul {
+        gap: clamp(8px, 2vw, 25px);
+    }
+
+    nav ul a {
+        font-size: clamp(13px, 1.8vw, 16px);
+    }
+
+    .content {
+        width: 90%;
+        height: auto;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 160px 0 80px;
+    }
+
+    .content .image {
+        display: none;
+    }
+
+    .content .text {
+        width: 100%;
+        transform: none;
+    }
+
+    .content .text h1 {
+        font-size: 50px;
+    }
+
+    .content .text p {
+        width: 100%;
+        max-width: 500px;
+        margin: 0 auto 30px;
+    }
+}
